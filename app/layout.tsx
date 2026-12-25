@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import Script from 'next/script';
+import './globals.css';
+export const metadata: Metadata={title:'The Greeting Wall | Word Sanctuary FUTA',description:'A little Christmas love, from our family to yours. Word Sanctuary FUTA, Christmas 2026.',openGraph:{title:'The Greeting Wall | Christmas 2026',description:'A Christmas greeting from the Word Sanctuary FUTA family.',type:'website'}};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><head><link rel="stylesheet" href="/experience.css"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/></head><body>{children}<Script src="/experience.js" type="module" strategy="afterInteractive"/></body></html>}

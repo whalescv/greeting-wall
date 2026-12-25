@@ -1,0 +1,2 @@
+import {notFound} from 'next/navigation';
+export default async function Page({params}:{params:Promise<{path?:string[]}>}){const {path=[]}=await params; if(path.length && !['send','wall','find','greeting','admin'].includes(path[0]))notFound(); if(path.length>1 && (path[0]!=='greeting'||path.length!==2))notFound(); return <><div id="app"><div className="boot">Word Sanctuary FUTA · Christmas 2026</div></div><noscript>Enable JavaScript to enter The Greeting Wall.</noscript></>}
