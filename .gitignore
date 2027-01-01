@@ -19,3 +19,14 @@ node_modules/
 *.before-music-fix
 .greeting-wall-backup*/
 .DS_Store
+.vercel
+
+# Protect private credentials
+.env
+.env.*
+!.env.example
+
+# Ignore local backups
+*.bak
+*.before-music-fix
+.vercel/

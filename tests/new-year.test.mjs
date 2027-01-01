@@ -1,0 +1,10 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {wordCount,validateMessage} from '../public/new-year-rules.mjs';
+const valid={sender_name:'Emmanuel',recipient_name:'Church family',message:Array(50).fill('blessings').join(' '),is_anonymous:false,consent:true};
+test('49 words rejected',()=>assert.throws(()=>validateMessage({...valid,message:Array(49).fill('hope').join(' ')}),/Come on/));
+test('exactly 50 words accepted',()=>assert.equal(wordCount(validateMessage(valid).message),50));
+test('punctuation and spacing do not inflate count',()=>assert.equal(wordCount('  God   bless!! ... you. '),3));
+test('Unicode and contractions',()=>assert.equal(wordCount('Ọlọ́run don’t well-being'),3));
+test('over 150 rejected',()=>assert.throws(()=>validateMessage({...valid,message:Array(151).fill('a').join(' ')}),/150/));
+test('consent required',()=>assert.throws(()=>validateMessage({...valid,consent:false}),/sharing notice/));
+test('honeypot rejected',()=>assert.throws(()=>validateMessage({...valid,website:'spam'}),/Invalid/));
+test('no public status accepted from caller',()=>assert.equal(validateMessage({...valid,shared_at:'today'}).shared_at,undefined));
